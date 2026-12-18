@@ -140,11 +140,7 @@ case ${unamestr} in
    ;;
 *)
    if [ -x /usr/bin/dircolors ]; then
-      if test -r ~/.dircolors ; then
-         eval "$(dircolors -b ~/.dircolors)"
-      else
-         eval "$(dircolors -b)"
-      fi
+      test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
    fi
    ;;
 esac
@@ -218,12 +214,19 @@ case ${Iam} in
    source /mnt/disk4/pbm/local/opt/lmod/8.4/g7.3.0/lmod/8.4/init/profile
    module use /mnt/disk4/pbm/local/modules
    ;;
-*"atlas"* | *"login"* )
+*"atlas-edr"* )
+   source /scicomp/CentOS/7.4.1708/Common/software/Lmod/8.3.8/lmod/8.3.8/init/profile
+   module use ${HOME}/local/modules
+   export TMPDIR=/scratch/pbrandimarte/tmp
+   ;;
+*"atlas-fdr"* )
    source /scratch/scicomp/CentOS/7.3.1611/Common/Lmod/7.7-GCC-4.8.5/lmod/lmod/init/profile
-   source ${HOME}/local/opt/atlas/lmod/7.7/g6.0.4/lmod/7.7/init/profile
-   module use ${HOME}/local/modules/atlas
-   export TMPDIR=/scratch/pedro/tmp
-   complete -W "$(pbsnodes | grep "^atlas")" ssh
+   #source ${HOME}/local/opt/atlas/lmod/7.7/g6.0.4/lmod/7.7/init/profile
+   #module use ${HOME}/local/modules/atlas
+   #export TMPDIR=/scratch/pedro/tmp
+   #complete -W "$(pbsnodes | grep "^atlas")" ssh
+   module use ${HOME}/local/modules
+   export TMPDIR=/scratch/pbrandimarte/tmp
    # local time zone
    export TZ='Europe/Madrid'
    ;;
@@ -293,7 +296,8 @@ case ${Iam} in
    # Completions for gcloud.
    source '${HOME}/local/src/gcloud/google-cloud-sdk/completion.bash.inc'
    ;;
-*"gpu"* | *"phi"* ) # IBM GPU or Xeon PHI
+# IBM GPU or Xeon PHI
+*"gpu-"* | *"phi"* )
    export LAMRSH="ssh -x"
    # Intel
    source /usr/local/intel2013/composer_xe_2013.1.117/bin/compilervars.sh intel64
@@ -311,7 +315,12 @@ case ${Iam} in
    # local time zone
    export TZ='Europe/Madrid'
    ;;
-*"ice"* | *"r1"* ) # SGI/Altix ICE 8400 LX
+*"hyperion"* )
+   module use ${HOME}/local/modules
+   export TMPDIR=/scratch/pbrandimarte/tmp
+   ;;
+# SGI/Altix ICE 8400 LX
+*"ice"* | *"r1"* )
    export LAMRSH="ssh -x"
    # Intel
    source /usr/local/intel2013/composer_xe_2013.1.117/bin/compilervars.sh intel64
@@ -331,6 +340,21 @@ case ${Iam} in
    export PYTHONPATH=${HOME}/local/lib/python2.6:${HOME}/local/lib:${HOME}/local/lib/python2.6/site-packages:/usr/lib64/python2.6:/usr/lib64/python2.6/site-packages
    module use --append ${HOME}/local/modules
    PATH=${HOME}/local/bin/python:${PATH}
+   ;;
+"LPT00276U"* )
+   # LMOD
+   source ${HOME}/local/opt/lmod/8.7/g13.3.0/lmod/lmod/init/profile
+   # My modules
+   module use ${HOME}/local/modules
+
+   [ -r "$HOME/.config/secrets.env" ] && . "$HOME/.config/secrets.env"
+   export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/corp_cert.crt
+
+   export NVM_DIR="$HOME/.nvm"
+   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+   export PATH=${HOME}/.local/bin:${PATH}
    ;;
 *"keldysh"* | *"compute-0-"* )
    # Intel composer and mpi
@@ -443,10 +467,15 @@ case ${Iam} in
    LD_LIBRARY_PATH=/usr/local/intel/mkl/10.2.7.041/lib/64:${LD_LIBRARY_PATH}
    INCLUDE=/usr/local/intel/mkl/10.2.7.041/include:${INCLUDE}
    ;;
-"sheldon" | *"abacus"* | "zegama"* )
+"sheldon" | *"abacus"* | "zegama"* | "test-gpu" )
    export LANG=en_US.UTF8
    module purge
    module use --append ${HOME}/local/modules
+   ;;
+"ubuntu" )
+   # nvidia jetson orin
+   export PATH=/usr/local/cuda-12.6/bin:$PATH
+   export LD_LIBRARY_PATH=/usr/local/cuda-12.6/lib64:$LD_LIBRARY_PATH
    ;;
 "uday-desktop" | "SPOCK" )
    # My modules

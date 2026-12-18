@@ -70,7 +70,7 @@ alias weather='curl wttr.in/Donostia'
 # apps
 case ${Iam} in
 *"aiserver-pod06-170-56"* )
-   alias vi='/usr/bin/vim -u /data1/pedro/.vimrc'
+   alias vi='/usr/bin/vim -u /data0/pedro/.vimrc'
    alias vimdiff='/usr/bin/vimdiff -u /data1/pedro/.vimrc'
    # mkdir with non-default permissions
    alias mkdrx='mkdir -m755'
@@ -85,7 +85,7 @@ case ${Iam} in
    ;;
 *"atlas"* | *"login"* | "CPU00446U" )
    alias vi='/usr/bin/vim' ;;
-"bell" | "fidel")
+"bell" | "fidel" )
    # pacman and yay aliases
    alias pac_u='sudo pacman -Syu'
    alias pac_yu='yay -Syu --aur'
@@ -106,6 +106,20 @@ case ${Iam} in
    alias rs='rsync -av'
    alias s='gpicview'
    alias c='code-insiders'
+   ;;
+*"LPT00276U"* )
+   # System management
+   alias anyfail='systemctl list-unit-files --state=failed'
+   alias anyserr='journalctl -p 3 -xb'
+   alias anyxerr='grep "] (EE)" ${HOME}/.local/share/xorg/Xorg.0.log'
+   # others
+   alias rs='rsync -av'
+   alias s='gpicview'
+   alias c='code-insiders'
+   alias fd='fdfind'
+   alias bat='batcat'
+   command -v direnv >/dev/null && eval "$(direnv hook bash)"
+   command -v fzf    >/dev/null && eval "$(fzf --bash)"
    ;;
 "omv" )
    # pacman aliases
@@ -142,13 +156,15 @@ case ${Iam} in
    alias altix='ssh almsi'
    alias altix='ssh altix'
    #alias atlas='ssh -X -L 9191:localhost:9991 ac-02.sw.ehu.es -t ssh -L 9191:localhost:22 atlas-fdr.sw.ehu.es -t /usr/bin/bash'
-   alias atlas='ssh -X -L 9191:localhost:9991 ac-02.sw.ehu.es -t ssh -L 9191:localhost:22 atlas-fdr-login-02.sw.ehu.es -t /usr/bin/bash'
+   #alias atlas='ssh -X -L 9191:localhost:9991 ac-02.sw.ehu.es -t ssh -L 9191:localhost:22 atlas-fdr-login-02.sw.ehu.es -t /usr/bin/bash'
    #alias atlas='ssh -X -L 9191:localhost:9191 ac-02.sw.ehu.es -t ssh -L 9191:localhost:22 atlas-fdr.sw.ehu.es'
-   alias tunatlas='ssh -v -L 9991:atlas-fdr.sw.ehu.es:22 -N ac-02.sw.ehu.es o ssh -v -L 9991:atlas-fdr.sw.ehu.es:22 ac-02.sw.ehu.es -t /usr/bin/bash'
-   alias pipeatlas='ssh -X -p 9991 localhost -t /usr/bin/bash'
+   #alias tunatlas='ssh -v -L 9991:atlas-fdr.sw.ehu.es:22 -N ac-02.sw.ehu.es o ssh -v -L 9991:atlas-fdr.sw.ehu.es:22 ac-02.sw.ehu.es -t /usr/bin/bash'
+   #alias pipeatlas='ssh -X -p 9991 localhost -t /usr/bin/bash'
    #alias atlast='ssh -X atlas-fdr.sw.ehu.es -t /usr/bin/bash'
-   alias atlast='ssh -X atlas-fdr-login-02.sw.ehu.es -t /usr/bin/bash'
-   alias atlasproxy='ssh -D 9955 ac-02.sw.ehu.es -t /usr/bin/bash'
+   #alias atlast='ssh -i ~/.ssh/dipc_rsa pbrandimarte@atlas-fdr.sw.ehu.es -t /usr/bin/bash'
+   #alias atlasproxy='ssh -D 9955 ac-02.sw.ehu.es -t /usr/bin/bash'
+   alias atlas-frd='ssh atlas-fdr'
+   alias atlas-erd='ssh atlas-edr'
    alias oberonproxy='ssh -D 9955 oberon.sn.ehu.es'
    alias tundrone='ssh -v -L 9991:192.168.168.1:22 -N alerion@10.42.0.1 o ssh -v -L 9991:192.168.168.1:22 alerion@10.42.0.1'
    alias bigbang='ssh bigbang'
@@ -163,6 +179,7 @@ case ${Iam} in
    alias gpucnpd='ssh -i ~/.ssh/cenapad_rsa -L 3007:localhost:3007 pbrandi@cenapad.unicamp.br -t ssh -L 3007:localhost:22 pbrandi@gpuno01'
    alias pipegpucnpd='ssh -p 3007 pbrandi@localhost'
    alias hemera='ssh -X -L 7863:localhost:7863 ac-02.sw.ehu.es -t ssh -L 7863:localhost:22 hemera.sw.ehu.es'
+   alias hyperion='ssh hyperion'
    alias pipehemera='ssh -X -p 7863 localhost'
    alias ice='ssh -i ~/.ssh/cenapad_rsa -L 5342:localhost:5342 pbrandi@cenapad.unicamp.br -t ssh -L 5342:localhost:22 pbrandi@ice'
    alias pipeice='ssh -p 5342 pbrandi@localhost'
@@ -208,8 +225,13 @@ case ${Iam} in
    alias siestarepo='ssh pbrandimarte@nano.uab.es'
    ;;
 "CPU00446U" )
-   alias psheldon='ssh -X -L 8753:localhost:8753 zegama002 -t ssh -L 8753:localhost:22 sheldon'
-   ;; 
+   alias psheldon1='ssh -X -L 8753:localhost:8753 zegama001 -t ssh -L 8753:localhost:22 sheldon'
+   alias psheldon2='ssh -X -L 8753:localhost:8753 zegama002 -t ssh -L 8753:localhost:22 sheldon'
+   ;;
+"LPT00276U"* )
+   alias hyperion='ssh hyperion'
+   alias pliades-airflow='ssh -L 4545:localhost:4545 pliades-user'
+   ;;
 *)
    ;;
 esac
@@ -252,7 +274,22 @@ case ${Iam} in
    alias m_gobase-c='sshfs -o idmap=user 104.198.10.7:/ ${HOME}/machines/gcloud-base-c -C'
    alias u_gobase-c='fusermount -u ${HOME}/machines/gcloud-base-c'
    ;; 
+"LPT00276U"* )
+   #
+   # machines
+   #
+   alias m_abacus='sshfs -o idmap=user -o IdentityFile=${HOME}/.ssh/abacus_rsa pbrandimarte@abacus-login-02:/home/pbrandimarte ${HOME}/machines/abacus -C'
+   alias u_abacus='fusermount -u ${HOME}/machines/abacus'
+   alias m_hyperion='sshfs -o idmap=user -o IdentityFile=${HOME}/.ssh/dipc_ed25519 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o reconnect hyperion.sw.ehu.es:/ ${HOME}/machines/hyperion -C'
+   alias u_hyperion='fusermount -u ${HOME}/machines/hyperion'
+   alias m_jetson-yannis='sshfs -o idmap=user -o IdentityFile=${HOME}/.ssh/jetson_yannis_rsa jetson@192.168.45.110:/home/jetson ${HOME}/machines/jetson-yannis -C'
+   alias u_jetson-yannis='fusermount -u ${HOME}/machines/jetson-yannis'
+   alias m_pliades_user='sshfs -o idmap=user -o IdentityFile=${HOME}/.ssh/pliades_user_rsa user@192.168.45.184:/home/user ${HOME}/machines/pliades_user -C'
+   alias u_pliades_user='fusermount -u ${HOME}/machines/pliades_user'
+   alias m_pliades_sudo_pbm='sshfs -o idmap=user pliades@pliades-sudo:/home/pliades/pbrandimarte ${HOME}/machines/pliades_sudo -C'
+   alias m_pliades_sudo='sshfs -o idmap=user pliades@pliades-sudo:/home/pliades ${HOME}/machines/pliades_sudo -C'
+   alias u_pliades_sudo='fusermount -u ${HOME}/machines/pliades_sudo'
+   ;; 
 *)
    ;;
 esac
-
