@@ -119,9 +119,6 @@ case ${Iam} in
    alias fd='fdfind'
    alias bat='batcat'
    command -v direnv >/dev/null && eval "$(direnv hook bash)"
-   command -v fzf    >/dev/null && eval "$(fzf --bash)"
-   # fzf forces path-completion onto git (and find/grep/hg…); restore git's native completion
-   command -v git    >/dev/null && [ -r /usr/share/bash-completion/completions/git ] && . /usr/share/bash-completion/completions/git
    ;;
 "omv" )
    # pacman aliases
